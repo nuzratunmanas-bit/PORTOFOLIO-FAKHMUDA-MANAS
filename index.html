@@ -1,0 +1,1479 @@
+```html
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fakhmuda Manas, S.Pd., M.M. — Marketing Strategist &amp; Commercial Operation Leader</title>
+
+  <!-- Metadata SEO & Open Graph -->
+  <meta name="description" content="Portofolio eksekutif Fakhmuda Manas, S.Pd., M.M. — Marketing Strategist, Business Development, dan Commercial Operation Leader dengan pengalaman lebih dari 10 tahun." />
+  <meta property="og:title" content="Fakhmuda Manas, S.Pd., M.M. — Portofolio Profesional" />
+  <meta property="og:description" content="Pertumbuhan B2B +30%, Anggaran Promosi Rp5 Miliar/tahun, Target 100–120%, IPK S2 3,91." />
+  <meta property="og:type" content="website" />
+
+  <!-- Favicon SVG monogram FM -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d7bff'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Inter,Arial,sans-serif' font-size='26' font-weight='800' fill='%23ffffff'%3EFM%3C/text%3E%3C/svg%3E" />
+
+  <!-- Font Inter dari Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN & konfigurasi warna kustom -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif']
+          },
+          colors: {
+            softbg: '#e6f0fb',
+            navy: '#0f294a',
+            electric: '#1e6ee0',
+            'electric-bright': '#3b82f6',
+            mint: '#059669'
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Three.js untuk animasi background 3D -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <!-- Stylesheet kustom untuk background 3D biru soft, glassmorphism putih sejuk, efek 3D melayang & cetak PDF -->
+  <style>
+    html,
+    body {
+      background-color: #e6f0fb;
+      color: #0f294a;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    /* Layer background 3D fullscreen bernuansa biru soft yang bersih, adem & elegan */
+    #bg-3d-wrap {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 68% 58% at 14% 16%, rgba(255, 255, 255, 0.78) 0%, rgba(226, 240, 253, 0.30) 48%, transparent 76%),
+        radial-gradient(ellipse 62% 54% at 88% 26%, rgba(182, 215, 250, 0.56) 0%, rgba(154, 198, 244, 0.18) 52%, transparent 78%),
+        radial-gradient(ellipse 58% 48% at 78% 88%, rgba(192, 222, 252, 0.50) 0%, transparent 72%),
+        linear-gradient(162deg, #f2f7fd 0%, #e1edf9 44%, #d2e4f7 78%, #e6f0fb 100%);
+    }
+
+    /* Scrim sangat halus di area tengah agar tulisan tetap tajam saat box 3D lewat di belakang */
+    #bg-3d-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(
+        ellipse 64% 72% at 50% 44%,
+        rgba(244, 249, 255, 0.50) 0%,
+        rgba(232, 242, 253, 0.18) 58%,
+        rgba(218, 235, 252, 0) 100%
+      );
+    }
+
+    #bg-3d-canvas {
+      position: relative;
+      z-index: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    header,
+    main,
+    footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    header {
+      position: sticky;
+      z-index: 40;
+    }
+
+    /* Kartu kaca putih-biru lembut agar isi tetap tajam, lega & elegan */
+    .glass-card {
+      position: relative;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(140, 184, 234, 0.44);
+      box-shadow: 0 14px 36px rgba(24, 68, 128, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.94);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      transform-style: preserve-3d;
+      will-change: transform, translate;
+      animation: float3dCard var(--float-dur, 7.2s) ease-in-out var(--float-delay, 0s) infinite;
+      transition: border-color 0.28s ease, background-color 0.28s ease, box-shadow 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Kilau kaca 3D halus mengikuti arah kursor pada kartu */
+    .glass-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      z-index: 2;
+      opacity: 0;
+      background: radial-gradient(
+        circle 260px at var(--glare-x, 50%) var(--glare-y, 35%),
+        rgba(147, 197, 253, 0.20) 0%,
+        rgba(255, 255, 255, 0.14) 38%,
+        transparent 72%
+      );
+      transition: opacity 0.3s ease;
+    }
+
+    .glass-card.is-tilting {
+      transition: border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease, transform 0.08s linear;
+    }
+
+    .glass-card.is-tilting::before {
+      opacity: 1;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(88, 152, 228, 0.65);
+      background: rgba(255, 255, 255, 0.90);
+      box-shadow: 0 22px 48px rgba(24, 68, 128, 0.14), 0 0 22px rgba(96, 165, 250, 0.14), inset 0 1px 0 rgba(255, 255, 255, 1);
+    }
+
+    /* Hentikan animasi melayang & tilt saat video sedang diputar di dalam kartu agar kontrol mudah diklik */
+    .glass-card.video-playing {
+      animation: none !important;
+      translate: 0 0 0 !important;
+      rotate: 0deg !important;
+      transform: none !important;
+    }
+
+    .glass-card.video-playing::before {
+      opacity: 0 !important;
+    }
+
+    /* Ruang perspektif 3D untuk deretan kartu & elemen melayang */
+    .stage-3d {
+      perspective: 1200px;
+      perspective-origin: 50% 45%;
+    }
+
+    /* Animasi 3D melayang halus & tenang */
+    @keyframes float3dCard {
+      0%, 100% {
+        translate: 0 0 0;
+        rotate: 1 0.3 0 0deg;
+      }
+      50% {
+        translate: 0 -5px 0;
+        rotate: 1 0.3 0 0.85deg;
+      }
+    }
+
+    @keyframes float3dSoft {
+      0%, 100% {
+        translate: 0 0 0;
+      }
+      50% {
+        translate: 0 -4px 0;
+      }
+    }
+
+    @keyframes float3dHero {
+      0%, 100% {
+        translate: 0 0 0;
+      }
+      50% {
+        translate: 0 -3px 0;
+      }
+    }
+
+    .float-3d-hero {
+      animation: float3dHero 6.5s ease-in-out infinite;
+    }
+
+    .float-3d-badge {
+      transform-style: preserve-3d;
+      animation: float3dSoft var(--float-dur, 6s) ease-in-out var(--float-delay, 0s) infinite;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+    }
+
+    .float-3d-badge:hover {
+      background-color: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 12px 26px rgba(24, 68, 128, 0.12);
+      border-color: rgba(88, 152, 228, 0.65);
+    }
+
+    .float-3d-pill {
+      display: inline-flex;
+      align-items: center;
+      transform-style: preserve-3d;
+      animation: float3dSoft var(--float-dur, 6.2s) ease-in-out var(--float-delay, 0s) infinite;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .float-3d-pill:hover {
+      box-shadow: 0 12px 24px rgba(24, 68, 128, 0.12);
+    }
+
+    /* Jeda berurutan agar setiap kartu & pill melayang secara organik */
+    .stage-3d > *:nth-child(2n) { --float-delay: -1.6s; --float-dur: 7.6s; }
+    .stage-3d > *:nth-child(3n) { --float-delay: -3.1s; --float-dur: 6.9s; }
+    .stage-3d > *:nth-child(4n) { --float-delay: -4.4s; --float-dur: 8.1s; }
+    .stage-3d > *:nth-child(5n) { --float-delay: -2.3s; --float-dur: 6.4s; }
+
+    /* Kedalaman halus pada isi kartu ketika sedang miring 3D */
+    .glass-card .depth-pop {
+      transform: translateZ(10px);
+    }
+
+    /* Tombol utama biru lembut-elegan yang tegas */
+    .btn-electric {
+      background: linear-gradient(135deg, #2d7ff2 0%, #195fcb 100%);
+      box-shadow: 0 10px 24px rgba(25, 95, 203, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-electric:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.05);
+      box-shadow: 0 14px 30px rgba(25, 95, 203, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.42);
+    }
+
+    .btn-electric:active {
+      transform: translateY(0);
+    }
+
+    /* Menghormati pengaturan aksesibilitas reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      .glass-card,
+      .float-3d-hero,
+      .float-3d-badge,
+      .float-3d-pill {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+        translate: 0 0 0 !important;
+        rotate: 0deg !important;
+      }
+    }
+
+    /* Tampilan bersih hitam-putih saat mencetak ke PDF */
+    @media print {
+      html,
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      #bg-3d-wrap,
+      header,
+      .no-print,
+      #video-modal,
+      #toast-container {
+        display: none !important;
+      }
+      .glass-card {
+        background: #ffffff !important;
+        border: 1px solid #cbd5e1 !important;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        animation: none !important;
+        transform: none !important;
+        translate: 0 0 0 !important;
+        rotate: 0deg !important;
+        box-shadow: none !important;
+      }
+      .glass-card::before {
+        display: none !important;
+      }
+      .float-3d-hero,
+      .float-3d-badge,
+      .float-3d-pill {
+        animation: none !important;
+        transform: none !important;
+        translate: 0 0 0 !important;
+        color: #0f172a !important;
+        background: #ffffff !important;
+        border-color: #cbd5e1 !important;
+      }
+      .glass-card * {
+        color: #0f172a !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-softbg text-navy antialiased overflow-x-clip selection:bg-blue-200/70 selection:text-[#0b2242]">
+  <!-- Background 3D fullscreen -->
+  <div id="bg-3d-wrap" aria-hidden="true">
+    <canvas id="bg-3d-canvas"></canvas>
+  </div>
+
+  <!-- ==================== HEADER & NAVIGASI ==================== -->
+  <header class="no-print sticky top-0 z-40 w-full bg-[#f0f6fd]/80 border-b border-blue-200/60 backdrop-blur-md">
+    <div class="w-full max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Identitas / Monogram FM -->
+      <a href="#top" class="inline-flex items-center gap-2.5 group flex-shrink-0" aria-label="Beranda Fakhmuda Manas">
+        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#2d7ff2] to-[#1759bf] border border-white/50 text-white text-xs font-extrabold tracking-wide flex items-center justify-center shadow-[0_6px_14px_rgba(25,95,203,0.24)]">
+          FM
+        </span>
+        <span class="text-sm font-bold text-[#0b2242] group-hover:text-[#1e6ee0] transition-colors hidden sm:inline">
+          Fakhmuda Manas
+        </span>
+      </a>
+
+      <!-- Menu Navigasi Desktop -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-[#2c4a70]" aria-label="Navigasi utama">
+        <a href="#ringkasan" class="hover:text-[#1e6ee0] transition-colors">Ringkasan</a>
+        <a href="#video" class="hover:text-[#1e6ee0] transition-colors">Pameran</a>
+        <a href="#pengalaman" class="hover:text-[#1e6ee0] transition-colors">Pengalaman</a>
+        <a href="#keahlian" class="hover:text-[#1e6ee0] transition-colors">Keahlian</a>
+        <a href="#pendidikan" class="hover:text-[#1e6ee0] transition-colors">Pendidikan</a>
+        <a href="#kontak" class="px-4 py-2 rounded-lg bg-white/85 hover:bg-white border border-blue-200/80 text-[#0f294a] font-semibold shadow-sm transition-colors">
+          Kontak
+        </a>
+      </nav>
+
+      <!-- Tombol Hamburger Mobile -->
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        aria-label="Buka menu navigasi"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        class="md:hidden inline-flex items-center justify-center p-2.5 rounded-xl bg-white/80 border border-blue-200/80 text-[#0f294a] hover:bg-white shadow-sm transition-colors"
+      >
+        <svg id="icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+        <svg id="icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Drawer Menu Mobile -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-blue-200/60 bg-[#f3f8fe]/95 backdrop-blur-lg">
+      <nav class="flex flex-col px-5 py-4 gap-1 text-sm font-medium text-[#1e3a5f]" aria-label="Navigasi seluler">
+        <a href="#ringkasan" class="mobile-link px-3 py-2.5 rounded-xl hover:bg-blue-100/70 transition-colors">Ringkasan</a>
+        <a href="#video" class="mobile-link px-3 py-2.5 rounded-xl hover:bg-blue-100/70 transition-colors">Dokumentasi Pameran</a>
+        <a href="#pengalaman" class="mobile-link px-3 py-2.5 rounded-xl hover:bg-blue-100/70 transition-colors">Pengalaman</a>
+        <a href="#keahlian" class="mobile-link px-3 py-2.5 rounded-xl hover:bg-blue-100/70 transition-colors">Keahlian Inti</a>
+        <a href="#pendidikan" class="mobile-link px-3 py-2.5 rounded-xl hover:bg-blue-100/70 transition-colors">Pendidikan</a>
+        <a href="#kontak" class="mobile-link mt-2 px-4 py-3 rounded-xl btn-electric text-center text-white font-semibold">Mari Berdiskusi</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== KONTEN UTAMA ==================== -->
+  <main id="top" class="w-full max-w-5xl mx-auto px-5 sm:px-8">
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="hero" class="pt-12 sm:pt-20 pb-14 sm:pb-20">
+      <div class="max-w-3xl space-y-6">
+        <!-- Pill Status Ketersediaan -->
+        <div class="float-3d-hero inline-flex items-start sm:items-center gap-2.5 px-4 py-2 rounded-2xl sm:rounded-full bg-white/85 border border-blue-200/75 backdrop-blur-md shadow-[0_8px_22px_rgba(24,68,128,0.08)]">
+          <span class="w-2.5 h-2.5 mt-1 sm:mt-0 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.55)] flex-shrink-0"></span>
+          <span class="text-xs sm:text-sm font-medium text-[#1e3a5f] leading-snug">
+            Jakarta Pusat &bull; Tersedia untuk Kolaborasi &amp; Kepemimpinan Strategis
+          </span>
+        </div>
+
+        <!-- Judul Utama -->
+        <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.12]">
+          <span class="text-[#0b2242] block">Fakhmuda Manas,</span>
+          <span class="text-[#1e6ee0] block mt-1">S.Pd., M.M.</span>
+        </h1>
+
+        <!-- Jabatan / Fokus Utama -->
+        <p class="text-lg sm:text-xl font-medium text-[#1e3a5f] leading-relaxed max-w-2xl">
+          Marketing Strategist &bull; Business Development &bull; Commercial Operation Leader
+        </p>
+
+        <!-- Deskripsi Nilai Utama -->
+        <p class="text-base sm:text-lg text-[#355070] leading-relaxed max-w-2xl">
+          Mengubah strategi berbasis data dan kepemimpinan lintas fungsi menjadi pertumbuhan penjualan yang terukur. Berpengalaman lebih dari <strong class="font-semibold text-[#0b2242]">10 tahun</strong> mengelola anggaran promosi hingga <strong class="font-semibold text-[#0b2242]">Rp5 miliar/tahun</strong> dan mempertahankan target <strong class="font-semibold text-[#0b2242]">100–120%</strong>.
+        </p>
+
+        <!-- Tombol CTA -->
+        <div class="no-print flex flex-col sm:flex-row sm:items-center gap-3.5 pt-2">
+          <a href="#video" class="btn-electric inline-flex items-center justify-center sm:justify-start gap-2.5 px-6 py-3.5 rounded-xl text-white text-sm sm:text-base font-semibold w-full sm:w-auto">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8 5v14l11-7z"></path>
+            </svg>
+            <span>Lihat Dokumentasi Pameran</span>
+          </a>
+          <a href="#kontak" class="inline-flex items-center justify-center sm:justify-start gap-2.5 px-6 py-3.5 rounded-xl bg-white/85 border border-blue-200/85 text-[#0f294a] text-sm sm:text-base font-semibold hover:bg-white hover:border-blue-300 backdrop-blur-md shadow-[0_8px_20px_rgba(24,68,128,0.07)] transition-colors w-full sm:w-auto">
+            <svg class="w-4 h-4 text-[#1e6ee0]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+              <path d="m3 7 9 6 9-6"></path>
+            </svg>
+            <span>Diskusi Bisnis</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 4 Kartu KPI Utama (2x2 di HP, 4 kolom di Desktop) -->
+      <div class="stage-3d grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 mt-14 sm:mt-16">
+        <div class="glass-card rounded-2xl p-5 sm:p-6">
+          <p class="depth-pop text-3xl sm:text-4xl font-extrabold text-[#1663d6] tabular-nums leading-none">+30%</p>
+          <p class="text-xs sm:text-sm text-[#355070] mt-3 leading-snug">
+            Pertumbuhan Penjualan B2B (2025 vs 2024)
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5 sm:p-6">
+          <p class="depth-pop text-3xl sm:text-4xl font-extrabold text-[#0284a8] tabular-nums leading-none">Rp5 M</p>
+          <p class="text-xs sm:text-sm text-[#355070] mt-3 leading-snug">
+            Anggaran Promosi Tahunan Dikelola
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5 sm:p-6">
+          <p class="depth-pop text-3xl sm:text-4xl font-extrabold text-[#4338ca] tabular-nums leading-tight">100–120%</p>
+          <p class="text-xs sm:text-sm text-[#355070] mt-2 leading-snug">
+            Konsistensi Pencapaian Target Penjualan
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5 sm:p-6">
+          <p class="depth-pop text-3xl sm:text-4xl font-extrabold text-[#047857] tabular-nums leading-none">3,91</p>
+          <p class="text-xs sm:text-sm text-[#355070] mt-3 leading-snug">
+            IPK S2 Manajemen Pemasaran (Trisakti)
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== RINGKASAN EKSEKUTIF ==================== -->
+    <section id="ringkasan" class="scroll-mt-20 py-14 sm:py-20">
+      <div class="max-w-3xl">
+        <p class="text-xs sm:text-sm font-bold uppercase tracking-[0.12em] text-[#1e6ee0]">
+          Ringkasan Eksekutif
+        </p>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0b2242] leading-tight mt-2.5">
+          Pemimpin Strategis dengan Rekam Jejak Nyata
+        </h2>
+
+        <div class="space-y-5 mt-7 text-base sm:text-lg text-[#2c4668] leading-relaxed">
+          <p>
+            Dengan pengalaman lebih dari satu dekade di industri B2B, ritel skala besar, dan FMCG, saya terbiasa menjembatani visi strategis manajemen dengan eksekusi operasional di lapangan. Fokus utama saya adalah menyusun strategi berbasis <strong class="font-semibold text-[#0b2242]">KPI, riset pasar, dan analisis kompetitor</strong> untuk mendorong pertumbuhan bisnis yang berkelanjutan.
+          </p>
+          <p>
+            Lulusan terbaik ke-3 S2 Manajemen Pemasaran Universitas Trisakti ini juga memiliki pengalaman kuat dalam memimpin tim lintas fungsi hingga <strong class="font-semibold text-[#0b2242]">25 personel</strong>, mengelola kemitraan vendor, serta mengoptimalkan portofolio produk (<em>fast-</em>, <em>medium-</em>, dan <em>slow-moving</em>).
+          </p>
+        </div>
+
+        <!-- Lencana Penghargaan Ringkas -->
+        <div class="stage-3d flex flex-wrap gap-3 mt-8">
+          <div class="float-3d-badge inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/85 border border-blue-200/75 backdrop-blur-md text-xs sm:text-sm font-medium text-[#0f294a] shadow-[0_6px_16px_rgba(24,68,128,0.06)]">
+            <svg class="w-4 h-4 text-amber-500 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18 4h-2V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v1H6a2 2 0 0 0-2 2v1a5 5 0 0 0 4.08 4.91A5.01 5.01 0 0 0 11 14.9V18H8v2h8v-2h-3v-3.1a5.01 5.01 0 0 0 2.92-2.99A5 5 0 0 0 20 7V6a2 2 0 0 0-2-2ZM6 7V6h2v3.82A3 3 0 0 1 6 7Zm12 0a3 3 0 0 1-2 2.82V6h2Z"></path>
+            </svg>
+            <span>Best SVP 2023 (Kawan Lama Group)</span>
+          </div>
+          <div class="float-3d-badge inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/85 border border-blue-200/75 backdrop-blur-md text-xs sm:text-sm font-medium text-[#0f294a] shadow-[0_6px_16px_rgba(24,68,128,0.06)]">
+            <svg class="w-4 h-4 text-amber-500 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2a6 6 0 0 0-3.6 10.8L7 22l5-2.6L17 22l-1.4-9.2A6 6 0 0 0 12 2Zm0 3a3 3 0 1 1 0 6 3 3 0 0 1 0-6Z"></path>
+            </svg>
+            <span>Karyawan Terbaik 2015 (PT HM Sampoerna Tbk)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== DOKUMENTASI VIDEO PAMERAN ==================== -->
+    <section id="video" class="scroll-mt-20 py-14 sm:py-20">
+      <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+        <p class="text-xs sm:text-sm font-bold uppercase tracking-[0.12em] text-[#1e6ee0]">
+          Dokumentasi &amp; Karya
+        </p>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0b2242] mt-2">
+          Dokumentasi Video Pameran
+        </h2>
+        <p class="text-sm sm:text-base text-[#355070] leading-relaxed mt-3.5">
+          Cuplikan kegiatan, aktivasi brand, dan implementasi strategi di lapangan pada tiga rangkaian pameran utama. Klik tombol putar untuk menonton langsung.
+        </p>
+      </div>
+
+      <!-- 3 Kartu Video Pameran (dirender otomatis dari VIDEO_ITEMS) -->
+      <div id="videos-grid" class="stage-3d grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- ==================== PENGALAMAN & STUDI KASUS ==================== -->
+    <section id="pengalaman" class="scroll-mt-20 py-14 sm:py-20">
+      <div class="mb-9 sm:mb-11">
+        <p class="text-xs sm:text-sm font-bold uppercase tracking-[0.12em] text-[#1e6ee0]">
+          Jejak Karier
+        </p>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0b2242] mt-2">
+          Pengalaman &amp; Studi Kasus
+        </h2>
+      </div>
+
+      <div class="stage-3d space-y-6">
+        <!-- 1. PT Ascendo Internasional -->
+        <article class="glass-card rounded-2xl p-6 sm:p-8">
+          <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+            <div>
+              <h3 class="text-xl sm:text-2xl font-bold text-[#0b2242] leading-snug">Head Marketing dan Strategi</h3>
+              <p class="text-base font-semibold text-[#1e6ee0] mt-1">PT Ascendo Internasional</p>
+            </div>
+            <span class="inline-flex self-start px-3.5 py-1.5 rounded-full bg-blue-50/90 border border-blue-200/80 text-xs sm:text-sm font-medium text-[#1e3a5f] tabular-nums whitespace-nowrap">
+              Desember 2023 – Sekarang
+            </span>
+          </div>
+          <ul class="mt-6 space-y-3 text-sm sm:text-base text-[#2c4668] leading-relaxed">
+            <li class="flex items-start gap-3">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#1e6ee0] mt-2.5 flex-shrink-0"></span>
+              <span>Merancang strategi pemasaran berbasis KPI yang meningkatkan penjualan B2B sebesar <strong class="font-semibold text-[#0b2242]">30% pada 2025 dibanding 2024</strong>.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#1e6ee0] mt-2.5 flex-shrink-0"></span>
+              <span>Mengelola anggaran promosi sebesar <strong class="font-semibold text-[#0b2242]">Rp5 miliar per tahun</strong> serta memantau efisiensi ROI dan kualitas <em>lead</em>.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#1e6ee0] mt-2.5 flex-shrink-0"></span>
+              <span>Mengoordinasikan 3 tim <em>support</em> dan 10 personel lintas divisi serta menjalin kerja sama strategis dengan vendor promosi &amp; <em>event</em>.</span>
+            </li>
+          </ul>
+        </article>
+
+        <!-- 2. Kawan Lama Group -->
+        <article class="glass-card rounded-2xl p-6 sm:p-8">
+          <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+            <div>
+              <h3 class="text-xl sm:text-2xl font-bold text-[#0b2242] leading-snug">Operational Supervisor (Business Strategy &amp; Sales Operations)</h3>
+              <p class="text-base font-semibold text-[#0284a8] mt-1">Kawan Lama Group</p>
+            </div>
+            <span class="inline-flex self-start px-3.5 py-1.5 rounded-full bg-cyan-50/90 border border-cyan-200/80 text-xs sm:text-sm font-medium text-[#155e75] tabular-nums whitespace-nowrap">
+              Januari 2020 – Desember 2023
+            </span>
+          </div>
+          <ul class="mt-6 space-y-3 text-sm sm:text-base text-[#2c4668] leading-relaxed">
+            <li class="flex items-start gap-3">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#0284a8] mt-2.5 flex-shrink-0"></span>
+              <span>Mempertahankan pencapaian target penjualan <strong class="font-semibold text-[#0b2242]">100–120%</strong> melalui pengelolaan stok <em>fast-</em>, <em>medium-</em>, dan <em>slow-moving</em>.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#0284a8] mt-2.5 flex-shrink-0"></span>
+              <span>Memimpin <strong class="font-semibold text-[#0b2242]">20–25 anggota tim</strong> lintas latar belakang melalui penetapan target, <em>coaching</em>, dan evaluasi kinerja.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#0284a8] mt-2.5 flex-shrink-0"></span>
+              <span>Terpilih sebagai <strong class="font-semibold text-[#0b2242]">Best SVP 2023</strong> dengan pencapaian penjualan sebesar 110% per tahun.</span>
+            </li>
+          </ul>
+        </article>
+
+        <!-- 3. PT HM Sampoerna Tbk -->
+        <article class="glass-card rounded-2xl p-6 sm:p-8">
+          <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+            <div>
+              <h3 class="text-xl sm:text-2xl font-bold text-[#0b2242] leading-snug">Marketing</h3>
+              <p class="text-base font-semibold text-[#4338ca] mt-1">PT HM Sampoerna Tbk</p>
+            </div>
+            <span class="inline-flex self-start px-3.5 py-1.5 rounded-full bg-indigo-50/90 border border-indigo-200/80 text-xs sm:text-sm font-medium text-[#312e81] tabular-nums whitespace-nowrap">
+              Januari 2014 – November 2016
+            </span>
+          </div>
+          <ul class="mt-6 space-y-3 text-sm sm:text-base text-[#2c4668] leading-relaxed">
+            <li class="flex items-start gap-3">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#4338ca] mt-2.5 flex-shrink-0"></span>
+              <span>Meningkatkan <em>brand awareness</em> melalui penyelenggaraan program <em>consumer engagement</em> dan <em>event entertainment</em>.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#4338ca] mt-2.5 flex-shrink-0"></span>
+              <span>Memastikan ketersediaan produk di seluruh saluran distribusi (<em>traditional trade</em>, <em>modern trade</em>, grosir, dan distributor).</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#4338ca] mt-2.5 flex-shrink-0"></span>
+              <span>Meraih penghargaan <strong class="font-semibold text-[#0b2242]">Karyawan Terbaik 2015</strong> berdasarkan performa personal <em>sales</em> dan <em>marketing</em>.</span>
+            </li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- Catatan Pengalaman Awal -->
+      <p class="text-xs sm:text-sm text-[#355070] mt-5 pl-1">
+        <strong class="text-[#0b2242] font-semibold">Pengalaman lainnya:</strong> Sales Executive, PT Astra Daihatsu (2013–2014) &bull; Freelance Wedding Organizer &amp; Pelatihan Pengembangan SDM (2017–2019).
+      </p>
+    </section>
+
+    <!-- ==================== KOMPETENSI: KEAHLIAN INTI ==================== -->
+    <section id="keahlian" class="scroll-mt-20 py-14 sm:py-20">
+      <div class="mb-8 sm:mb-10">
+        <p class="text-xs sm:text-sm font-bold uppercase tracking-[0.12em] text-[#1e6ee0]">
+          Kompetensi
+        </p>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0b2242] mt-2">
+          Keahlian Inti
+        </h2>
+      </div>
+
+      <!-- Kumpulan pill keahlian -->
+      <div class="stage-3d flex flex-wrap gap-3 sm:gap-3.5 max-w-4xl">
+        <span class="float-3d-pill px-5 py-2.5 sm:py-3 rounded-full bg-white/85 border border-blue-200/80 backdrop-blur-md text-sm sm:text-base font-medium text-[#0f294a] shadow-[0_6px_16px_rgba(24,68,128,0.06)] hover:border-blue-400/70 hover:bg-white transition-colors">
+          Strategi Pemasaran &amp; KPI
+        </span>
+        <span class="float-3d-pill px-5 py-2.5 sm:py-3 rounded-full bg-white/85 border border-blue-200/80 backdrop-blur-md text-sm sm:text-base font-medium text-[#0f294a] shadow-[0_6px_16px_rgba(24,68,128,0.06)] hover:border-blue-400/70 hover:bg-white transition-colors">
+          Business Development
+        </span>
+        <span class="float-3d-pill px-5 py-2.5 sm:py-3 rounded-full bg-white/85 border border-blue-200/80 backdrop-blur-md text-sm sm:text-base font-medium text-[#0f294a] shadow-[0_6px_16px_rgba(24,68,128,0.06)] hover:border-blue-400/70 hover:bg-white transition-colors">
+          B2B Sales &amp; Negosiasi
+        </span>
+        <span class="float-3d-pill px-5 py-2.5 sm:py-3 rounded-full bg-white/85 border border-blue-200/80 backdrop-blur-md text-sm sm:text-base font-medium text-[#0f294a] shadow-[0_6px_16px_rgba(24,68,128,0.06)] hover:border-blue-400/70 hover:bg-white transition-colors">
+          Riset Pasar &amp; Kompetitor
+        </span>
+        <span class="float-3d-pill px-5 py-2.5 sm:py-3 rounded-full bg-white/85 border border-blue-200/80 backdrop-blur-md text-sm sm:text-base font-medium text-[#0f294a] shadow-[0_6px_16px_rgba(24,68,128,0.06)] hover:border-blue-400/70 hover:bg-white transition-colors">
+          Manajemen Anggaran Promosi
+        </span>
+        <span class="float-3d-pill px-5 py-2.5 sm:py-3 rounded-full bg-white/85 border border-blue-200/80 backdrop-blur-md text-sm sm:text-base font-medium text-[#0f294a] shadow-[0_6px_16px_rgba(24,68,128,0.06)] hover:border-blue-400/70 hover:bg-white transition-colors">
+          Operational Supervision
+        </span>
+        <span class="float-3d-pill px-5 py-2.5 sm:py-3 rounded-full bg-white/85 border border-blue-200/80 backdrop-blur-md text-sm sm:text-base font-medium text-[#0f294a] shadow-[0_6px_16px_rgba(24,68,128,0.06)] hover:border-blue-400/70 hover:bg-white transition-colors">
+          Data Analytics
+        </span>
+        <span class="float-3d-pill px-5 py-2.5 sm:py-3 rounded-full bg-white/85 border border-blue-200/80 backdrop-blur-md text-sm sm:text-base font-medium text-[#0f294a] shadow-[0_6px_16px_rgba(24,68,128,0.06)] hover:border-blue-400/70 hover:bg-white transition-colors">
+          Exhibition &amp; Event Activation
+        </span>
+        <span class="float-3d-pill px-5 py-2.5 sm:py-3 rounded-full bg-white/85 border border-blue-200/80 backdrop-blur-md text-sm sm:text-base font-medium text-[#0f294a] shadow-[0_6px_16px_rgba(24,68,128,0.06)] hover:border-blue-400/70 hover:bg-white transition-colors">
+          Pemanfaatan AI &amp; Iklan Digital
+        </span>
+        <span class="float-3d-pill px-5 py-2.5 sm:py-3 rounded-full bg-white/85 border border-blue-200/80 backdrop-blur-md text-sm sm:text-base font-medium text-[#0f294a] shadow-[0_6px_16px_rgba(24,68,128,0.06)] hover:border-blue-400/70 hover:bg-white transition-colors">
+          Kepemimpinan &amp; Coaching
+        </span>
+      </div>
+    </section>
+
+    <!-- ==================== AKADEMIK: PENDIDIKAN ==================== -->
+    <section id="pendidikan" class="scroll-mt-20 py-14 sm:py-20">
+      <div class="mb-8 sm:mb-10">
+        <p class="text-xs sm:text-sm font-bold uppercase tracking-[0.12em] text-[#1e6ee0]">
+          Akademik
+        </p>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0b2242] mt-2">
+          Pendidikan
+        </h2>
+      </div>
+
+      <div class="stage-3d space-y-5 max-w-4xl">
+        <!-- S2 Universitas Trisakti -->
+        <article class="glass-card rounded-2xl p-6 sm:p-8">
+          <p class="text-sm font-semibold text-[#1e6ee0] tabular-nums">2018 – 2020</p>
+          <h3 class="text-xl sm:text-2xl font-bold text-[#0b2242] mt-1.5 leading-snug">
+            S2 Manajemen Pemasaran
+          </h3>
+          <p class="text-sm sm:text-base text-[#2c4668] mt-2 leading-relaxed">
+            Universitas Trisakti &bull; <strong class="font-semibold text-[#0b2242]">IPK 3,91</strong> (Lulusan Berprestasi ke-3 Terbaik)
+          </p>
+        </article>
+
+        <!-- S1 Universitas Negeri Jakarta -->
+        <article class="glass-card rounded-2xl p-6 sm:p-8">
+          <p class="text-sm font-semibold text-[#355070] tabular-nums">2007 – 2011</p>
+          <h3 class="text-xl sm:text-2xl font-bold text-[#0b2242] mt-1.5 leading-snug">
+            S1 Manajemen Pendidikan
+          </h3>
+          <p class="text-sm sm:text-base text-[#2c4668] mt-2 leading-relaxed">
+            Universitas Negeri Jakarta &bull; IPK 3,19
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== KONTAK: MARI BERKOLABORASI & BERDISKUSI ==================== -->
+    <section id="kontak" class="scroll-mt-20 pt-16 pb-16 sm:pt-24 sm:pb-20 text-center">
+      <div class="max-w-2xl mx-auto">
+        <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#0b2242] leading-tight">
+          Mari Berkolaborasi &amp; Berdiskusi
+        </h2>
+        <p class="text-base sm:text-lg text-[#355070] mt-5 leading-relaxed">
+          Tertarik mendiskusikan strategi pertumbuhan bisnis, peluang kepemimpinan, atau proyek komersial? Silakan hubungi saya langsung melalui kontak di bawah ini.
+        </p>
+
+        <!-- 3 Tombol Kontak Langsung -->
+        <div class="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3.5 sm:gap-4 mt-9">
+          <a
+            href="mailto:fakhmudamanas@gmail.com"
+            class="btn-electric inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl text-white text-sm sm:text-base font-semibold w-full sm:w-auto"
+          >
+            <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+              <path d="m3 7 9 6 9-6"></path>
+            </svg>
+            <span>fakhmudamanas@gmail.com</span>
+          </a>
+
+          <a
+            href="https://wa.me/6285710119526"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-[#059669] hover:bg-[#047857] text-white text-sm sm:text-base font-semibold shadow-[0_10px_24px_rgba(5,150,105,0.25)] hover:shadow-[0_14px_30px_rgba(5,150,105,0.34)] transition-all duration-200 hover:-translate-y-0.5 tabular-nums w-full sm:w-auto"
+          >
+            <svg class="w-5 h-5 flex-shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.87 9.87 0 0 0 4.74 1.2h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.8 14.12c-.24.68-1.42 1.3-1.96 1.38-.5.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.93-4.37-.14-.2-1.18-1.57-1.18-3s.75-2.12 1.01-2.41c.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.65.5.24.58.82 2 .89 2.14.07.15.12.32.02.51-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.3-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.14.27.1 1.7.8 1.99.95.29.14.48.22.55.34.07.12.07.7-.17 1.38Z"></path>
+            </svg>
+            <span>0857-1011-9526</span>
+          </a>
+
+          <a
+            href="tel:+6287716873432"
+            class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-white/85 border border-blue-200/85 hover:bg-white hover:border-blue-300 backdrop-blur-md text-[#0f294a] text-sm sm:text-base font-semibold shadow-[0_8px_20px_rgba(24,68,128,0.07)] transition-colors tabular-nums w-full sm:w-auto"
+          >
+            <svg class="w-4 h-4 flex-shrink-0 fill-current text-[#1e6ee0]" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2Z"></path>
+            </svg>
+            <span>0877-1687-3432</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="w-full max-w-5xl mx-auto px-5 sm:px-8 pt-6 pb-12 text-center">
+    <p class="text-xs sm:text-sm text-[#405d82] leading-relaxed">
+      &copy; <span id="year">2026</span> Fakhmuda Manas, S.Pd., M.M. &bull; Jakarta Pusat, Indonesia.
+    </p>
+  </footer>
+
+  <!-- ==================== MODAL LAYAR PENUH VIDEO ==================== -->
+  <div id="video-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#0b2242]/65 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="video-modal-title">
+    <div class="w-full max-w-4xl bg-white rounded-2xl overflow-hidden border border-blue-200/80 shadow-[0_24px_64px_rgba(11,34,66,0.3)]">
+      <div class="flex items-center justify-between gap-4 px-5 py-3.5 border-b border-blue-100 bg-[#f5f9fe]">
+        <h3 id="video-modal-title" class="text-sm font-semibold text-[#0b2242] truncate"></h3>
+        <div class="flex items-center gap-4 flex-shrink-0">
+          <a id="video-modal-link" href="#" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-[#1e6ee0] hover:text-[#0b2242] transition-colors">
+            Buka di tab baru &#8599;
+          </a>
+          <button type="button" onclick="closeVideoModal()" aria-label="Tutup video" class="text-[#355070] hover:text-[#0b2242] text-xl leading-none px-1.5 py-0.5 rounded hover:bg-blue-100/70 transition-colors">
+            &times;
+          </button>
+        </div>
+      </div>
+      <div class="aspect-video w-full bg-black">
+        <iframe id="video-modal-iframe" class="w-full h-full border-0" src="" allow="autoplay; fullscreen" allowfullscreen title="Pemutar Video Google Drive"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFIKASI ==================== -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    /**
+     * Daftar 3 video dokumentasi pameran Google Drive.
+     * Warna aksen diperhalus agar selaras dengan tema biru soft.
+     */
+    const VIDEO_ITEMS = [
+      {
+        date: 'Mei 2024',
+        label: 'Dokumentasi Pameran',
+        accent: 'text-[#2a62b5]',
+        dot: 'bg-[#3b78cf]',
+        fileId: '19mqftk-yqfuqDf77Yo2mTuGBXlBrv-uh',
+        title: 'Pameran INAPA Mei 2024',
+        description: 'Cuplikan kegiatan, aktivasi brand, dan kolaborasi tim pada rangkaian Pameran INAPA edisi Mei 2024.',
+        viewUrl: 'https://drive.google.com/file/d/19mqftk-yqfuqDf77Yo2mTuGBXlBrv-uh/view?usp=drivesdk',
+        previewUrl: 'https://drive.google.com/file/d/19mqftk-yqfuqDf77Yo2mTuGBXlBrv-uh/preview'
+      },
+      {
+        date: 'Mei 2025',
+        label: 'Dokumentasi Pameran',
+        accent: 'text-[#1f6d8a]',
+        dot: 'bg-[#2f86a6]',
+        fileId: '1DLh1dQuaXrthXm_Z2HRR--mQSO9scjwL',
+        title: 'Pameran INAPA Mei 2025',
+        description: 'Dokumentasi pelaksanaan pameran, koordinasi tim, dan interaksi pengunjung pada Pameran INAPA edisi Mei 2025.',
+        viewUrl: 'https://drive.google.com/file/d/1DLh1dQuaXrthXm_Z2HRR--mQSO9scjwL/view?usp=drivesdk',
+        previewUrl: 'https://drive.google.com/file/d/1DLh1dQuaXrthXm_Z2HRR--mQSO9scjwL/preview'
+      },
+      {
+        date: 'September 2025',
+        label: 'Dokumentasi Pameran',
+        accent: 'text-[#3b528c]',
+        dot: 'bg-[#526bb0]',
+        fileId: '1gpb8eG9l0KOUnw4_cY3pRQCq1A-dUqUO',
+        title: 'Pameran Mining September 2025',
+        description: 'Sorotan dokumentasi aktivitas pameran dan aktivasi bisnis pada Pameran Mining edisi September 2025.',
+        viewUrl: 'https://drive.google.com/file/d/1gpb8eG9l0KOUnw4_cY3pRQCq1A-dUqUO/view?usp=drivesdk',
+        previewUrl: 'https://drive.google.com/file/d/1gpb8eG9l0KOUnw4_cY3pRQCq1A-dUqUO/preview'
+      }
+    ];
+
+    /**
+     * Menampilkan notifikasi toast halus (pengganti alert()).
+     */
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+
+      const toast = document.createElement('div');
+      toast.className = 'pointer-events-auto px-4 py-2.5 rounded-xl bg-[#0f294a]/95 border border-blue-200/40 text-white text-xs font-medium shadow-lg shadow-blue-950/20 backdrop-blur-md transition-all duration-300 opacity-0 translate-y-2';
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('opacity-0', 'translate-y-2');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 2600);
+    }
+
+    /**
+     * Render 3 kartu Video Pameran dengan pratinjau thumbnail & tampilan biru soft yang bersih.
+     */
+    function renderVideos() {
+      const grid = document.getElementById('videos-grid');
+      if (!grid) return;
+
+      grid.innerHTML = VIDEO_ITEMS.map((item, idx) => {
+        const thumbUrl = `https://drive.google.com/thumbnail?id=${item.fileId}&sz=w900`;
+        return `
+          <article id="video-card-${idx}" class="glass-card rounded-2xl overflow-hidden flex flex-col">
+            <div id="video-slot-${idx}" class="relative aspect-video bg-gradient-to-br from-[#245492] via-[#346cb4] to-[#1d4478] flex items-center justify-center group overflow-hidden cursor-pointer" onclick="playInlineVideo(${idx})">
+              <img
+                src="${thumbUrl}"
+                alt="Pratinjau ${item.title}"
+                loading="lazy"
+                class="absolute inset-0 w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-500"
+                onerror="this.style.display='none'"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#0b2242]/65 via-[#0b2242]/20 to-[#0b2242]/15"></div>
+
+              <!-- Badge Tanggal Pameran (menggunakan bg-white/95 valid agar selalu jelas di atas thumbnail terang maupun gelap) -->
+              <span class="absolute top-3 left-3 z-10 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/95 border border-blue-100/90 backdrop-blur-md text-[11px] font-semibold text-[#0f294a] tabular-nums shadow-[0_6px_16px_rgba(11,34,66,0.18)]">
+                <svg class="w-3.5 h-3.5 ${item.accent} flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+                  <path d="M16 2v4M8 2v4M3 10h18"></path>
+                </svg>
+                <span>${item.date}</span>
+              </span>
+
+              <!-- Tombol Putar Tengah -->
+              <button type="button" aria-label="Putar ${item.title}" class="relative z-10 w-14 h-14 rounded-full bg-[#1e6ee0]/95 group-hover:bg-[#2d7ff2] text-white flex items-center justify-center shadow-[0_10px_24px_rgba(11,34,66,0.38)] group-hover:scale-110 transition-all duration-300 border-2 border-white/80">
+                <svg class="w-6 h-6 ml-0.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M8 5v14l11-7z"></path>
+                </svg>
+              </button>
+            </div>
+
+            <!-- Detail Kartu Video (panel putih lembut agar teks tenang & mudah dibaca) -->
+            <div class="p-5 sm:p-6 flex flex-col flex-1 bg-white/90">
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full ${item.dot} flex-shrink-0"></span>
+                <span class="text-[11px] font-bold uppercase tracking-[0.1em] ${item.accent}">${item.label}</span>
+              </div>
+              <h3 class="text-lg font-bold text-[#0b2242] mt-2 leading-snug">${item.title}</h3>
+              <p class="text-sm text-[#355070] leading-relaxed mt-2 flex-1">${item.description}</p>
+
+              <!-- Tombol Aksi -->
+              <div class="no-print flex items-center justify-between gap-3 pt-4 mt-5 border-t border-blue-200/60">
+                <a href="${item.viewUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#2a62b5] hover:text-[#0b2242] transition-colors">
+                  <span>Buka di Drive</span>
+                  <span aria-hidden="true">&#8599;</span>
+                </a>
+                <button type="button" onclick="openVideoModal(${idx})" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-50/90 hover:bg-blue-100/90 border border-blue-200/80 text-xs font-semibold text-[#0f294a] transition-colors">
+                  <svg class="w-3.5 h-3.5 text-[#2a62b5]" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 9V5a1 1 0 0 1 1-1h4M20 9V5a1 1 0 0 0-1-1h-4M4 15v4a1 1 0 0 0 1 1h4M20 15v4a1 1 0 0 1-1 1h-4"></path>
+                  </svg>
+                  <span>Layar Penuh</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    /**
+     * Memutar video Google Drive langsung di dalam kartu pameran & mengunci posisi kartu agar kontrol stabil.
+     */
+    function playInlineVideo(idx) {
+      try {
+        const item = VIDEO_ITEMS[idx];
+        const slot = document.getElementById(`video-slot-${idx}`);
+        const card = document.getElementById(`video-card-${idx}`);
+        if (!item || !slot) return;
+
+        if (card) {
+          card.classList.add('video-playing');
+          card.classList.remove('is-tilting');
+          card.style.transform = '';
+        }
+
+        slot.removeAttribute('onclick');
+        slot.classList.remove('cursor-pointer');
+        slot.innerHTML = `<iframe class="w-full h-full border-0 bg-black" src="${item.previewUrl}" allow="autoplay; fullscreen" allowfullscreen title="${item.title}"></iframe>`;
+      } catch (err) {
+        console.error('Inline video error:', err);
+        showToast('Gagal memuat pemutar video. Silakan buka di Drive.');
+      }
+    }
+
+    /**
+     * Membuka pemutar video Google Drive dalam modal layar penuh.
+     */
+    function openVideoModal(idx) {
+      try {
+        const item = VIDEO_ITEMS[idx];
+        const modal = document.getElementById('video-modal');
+        const titleEl = document.getElementById('video-modal-title');
+        const linkEl = document.getElementById('video-modal-link');
+        const iframe = document.getElementById('video-modal-iframe');
+        if (!item || !modal || !iframe) return;
+
+        if (titleEl) titleEl.textContent = item.title;
+        if (linkEl) linkEl.href = item.viewUrl;
+        iframe.src = item.previewUrl;
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      } catch (err) {
+        console.error('Modal video error:', err);
+        showToast('Gagal membuka layar penuh. Silakan buka di Drive.');
+      }
+    }
+
+    /**
+     * Menutup modal video layar penuh dan menghentikan pemutaran iframe.
+     */
+    function closeVideoModal() {
+      try {
+        const modal = document.getElementById('video-modal');
+        const iframe = document.getElementById('video-modal-iframe');
+        if (!modal) return;
+
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        if (iframe) iframe.src = '';
+        document.body.style.overflow = '';
+      } catch (err) {
+        console.error('Close modal error:', err);
+      }
+    }
+
+    /**
+     * Mengaktifkan efek miring 3D halus dan kilau kaca pada kartu, badge, dan pill saat di-hover di desktop.
+     */
+    function initFloating3DTilt() {
+      const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!canHover || reducedMotion) return;
+
+      const bindTilt = (el, maxDeg, liftPx) => {
+        el.addEventListener('pointermove', (e) => {
+          if (el.classList.contains('video-playing')) return;
+          const rect = el.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+
+          const px = (e.clientX - rect.left) / rect.width;
+          const py = (e.clientY - rect.top) / rect.height;
+          const rotY = (px - 0.5) * maxDeg * 2;
+          const rotX = (0.5 - py) * maxDeg * 2;
+
+          el.classList.add('is-tilting');
+          el.style.setProperty('--glare-x', `${(px * 100).toFixed(1)}%`);
+          el.style.setProperty('--glare-y', `${(py * 100).toFixed(1)}%`);
+          el.style.transform = `perspective(950px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateZ(${liftPx}px)`;
+        });
+
+        el.addEventListener('pointerleave', () => {
+          el.classList.remove('is-tilting');
+          el.style.transform = '';
+        });
+      };
+
+      document.querySelectorAll('.glass-card').forEach((el) => bindTilt(el, 4.2, 8));
+      document.querySelectorAll('.float-3d-badge').forEach((el) => bindTilt(el, 5, 5));
+      document.querySelectorAll('.float-3d-pill').forEach((el) => bindTilt(el, 5.5, 5));
+    }
+
+    /**
+     * Cadangan animasi banyak box kecil 3D berbasis Canvas 2D (bila WebGL / Three.js tidak tersedia).
+     * Setiap box diproyeksikan dalam ruang 3D dengan rotasi, shading sisi lembut & garis tepi halus.
+     */
+    function startCanvas3DFallback(wrap) {
+      const oldCanvas = document.getElementById('bg-3d-canvas');
+      const canvas = document.createElement('canvas');
+      canvas.id = 'bg-3d-canvas';
+      canvas.style.width = '100%';
+      canvas.style.height = '100%';
+      if (oldCanvas && oldCanvas.parentNode) oldCanvas.parentNode.replaceChild(canvas, oldCanvas);
+      else wrap.appendChild(canvas);
+
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      let width = 1;
+      let height = 1;
+      function resize() {
+        width = Math.max(1, wrap.clientWidth || window.innerWidth);
+        height = Math.max(1, wrap.clientHeight || window.innerHeight);
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      const isMobile = width < 768;
+      const boxCount = isMobile ? 48 : 85;
+      const cubeVerts = [
+        [-1, -1, -1], [1, -1, -1], [1, 1, -1], [-1, 1, -1],
+        [-1, -1, 1], [1, -1, 1], [1, 1, 1], [-1, 1, 1]
+      ];
+      const cubeFaces = [
+        [0, 1, 2, 3], [4, 5, 6, 7],
+        [0, 1, 5, 4], [2, 3, 7, 6],
+        [0, 3, 7, 4], [1, 2, 6, 5]
+      ];
+      const fills = [
+        'rgba(255, 255, 255, 0.56)',
+        'rgba(216, 234, 252, 0.52)',
+        'rgba(182, 214, 248, 0.44)',
+        'rgba(150, 194, 242, 0.36)',
+        'rgba(202, 222, 248, 0.46)'
+      ];
+
+      const boxes = Array.from({ length: boxCount }, () => {
+        const x = (Math.random() - 0.5) * 2.2;
+        const centerDist = Math.abs(x);
+        const z = centerDist < 0.4 ? 1.55 + Math.random() * 1.4 : 0.75 + Math.random() * 1.9;
+        return {
+          x,
+          y: (Math.random() - 0.5) * 2.2,
+          z,
+          size: (0.018 + Math.random() * 0.032) * (centerDist < 0.4 ? 0.78 : 1),
+          rx: Math.random() * Math.PI * 2,
+          ry: Math.random() * Math.PI * 2,
+          drx: (Math.random() - 0.5) * 0.009,
+          dry: (Math.random() - 0.5) * 0.011,
+          speedY: 0.0005 + Math.random() * 0.001,
+          swayPhase: Math.random() * Math.PI * 2,
+          wireframe: Math.random() < 0.28,
+          fill: fills[Math.floor(Math.random() * fills.length)]
+        };
+      });
+
+      let t = 0;
+      let rafId = null;
+
+      function draw() {
+        rafId = requestAnimationFrame(draw);
+        t += 0.01;
+        ctx.clearRect(0, 0, width, height);
+
+        const baseScale = Math.min(width, height) * 0.72;
+        boxes.sort((a, b) => b.z - a.z);
+
+        boxes.forEach((b) => {
+          b.y -= b.speedY;
+          if (b.y < -1.25) b.y = 1.25;
+          b.rx += b.drx;
+          b.ry += b.dry;
+
+          const cx = b.x + Math.sin(t * 0.5 + b.swayPhase) * 0.02;
+          const cy = b.y;
+          const s = b.size;
+          const cosX = Math.cos(b.rx), sinX = Math.sin(b.rx);
+          const cosY = Math.cos(b.ry), sinY = Math.sin(b.ry);
+
+          const projected = cubeVerts.map(([vx, vy, vz]) => {
+            const x1 = vx * cosY - vz * sinY;
+            const z1 = vx * sinY + vz * cosY;
+            const y2 = vy * cosX - z1 * sinX;
+            const z2 = vy * sinX + z1 * cosX;
+            const depth = Math.max(0.55, b.z + z2 * s);
+            const p = 1.15 / depth;
+            return {
+              x: width * 0.5 + (cx + x1 * s) * baseScale * p,
+              y: height * 0.5 + (cy + y2 * s) * baseScale * p,
+              z: z2
+            };
+          });
+
+          const facesSorted = cubeFaces
+            .map((idx) => ({
+              idx,
+              depth: (projected[idx[0]].z + projected[idx[1]].z + projected[idx[2]].z + projected[idx[3]].z) * 0.25
+            }))
+            .sort((f1, f2) => f1.depth - f2.depth);
+
+          ctx.strokeStyle = b.wireframe ? 'rgba(92, 152, 224, 0.34)' : 'rgba(255, 255, 255, 0.48)';
+          ctx.lineWidth = b.wireframe ? 0.9 : 0.65;
+
+          facesSorted.forEach((f, fi) => {
+            if (!b.wireframe && fi < 2) return;
+            ctx.beginPath();
+            ctx.moveTo(projected[f.idx[0]].x, projected[f.idx[0]].y);
+            ctx.lineTo(projected[f.idx[1]].x, projected[f.idx[1]].y);
+            ctx.lineTo(projected[f.idx[2]].x, projected[f.idx[2]].y);
+            ctx.lineTo(projected[f.idx[3]].x, projected[f.idx[3]].y);
+            ctx.closePath();
+            if (!b.wireframe) {
+              ctx.fillStyle = b.fill;
+              ctx.fill();
+            }
+            ctx.stroke();
+          });
+        });
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden && rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        } else if (!document.hidden && rafId === null) {
+          rafId = requestAnimationFrame(draw);
+        }
+      });
+
+      rafId = requestAnimationFrame(draw);
+    }
+
+    /**
+     * Inisialisasi background 3D Three.js: banyak box/kubus kecil biru soft yang melayang pelan & elegan.
+     * Perpaduan box frosted solid & box garis tepi halus (wireframe edges) dengan pencahayaan lembut.
+     */
+    let bg3DStarted = false;
+    function init3DBackground() {
+      if (bg3DStarted) return;
+      bg3DStarted = true;
+
+      const wrap = document.getElementById('bg-3d-wrap');
+      const canvas = document.getElementById('bg-3d-canvas');
+      if (!wrap || !canvas) return;
+
+      if (typeof THREE === 'undefined') {
+        startCanvas3DFallback(wrap);
+        return;
+      }
+
+      let renderer;
+      try {
+        renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
+      } catch (err) {
+        console.warn('WebGL fallback to Canvas 2D:', err);
+        startCanvas3DFallback(wrap);
+        return;
+      }
+
+      const initW = Math.max(1, wrap.clientWidth || window.innerWidth);
+      const initH = Math.max(1, wrap.clientHeight || window.innerHeight);
+      const isMobile = initW < 768;
+
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(initW, initH, false);
+      renderer.setClearColor(0x000000, 0);
+
+      // Cadangan otomatis bila WebGL context terputus
+      canvas.addEventListener('webglcontextlost', (e) => {
+        e.preventDefault();
+        startCanvas3DFallback(wrap);
+      });
+
+      const scene = new THREE.Scene();
+      // Kabut biru soft tipis agar box yang jauh membaur lembut ke latar
+      scene.fog = new THREE.FogExp2(0xdcebfa, 0.0175);
+
+      const camera = new THREE.PerspectiveCamera(46, initW / initH, 0.1, 120);
+      camera.position.set(0, 0, 26);
+
+      // ---------- 1. Pencahayaan lembut untuk dimensi 3D tiap sisi box ----------
+      scene.add(new THREE.AmbientLight(0xf5f9ff, 0.85));
+      scene.add(new THREE.HemisphereLight(0xffffff, 0x9ec4ee, 0.72));
+
+      const keyLight = new THREE.DirectionalLight(0xffffff, 0.62);
+      keyLight.position.set(14, 20, 22);
+      scene.add(keyLight);
+
+      const rimLight = new THREE.DirectionalLight(0x8bc2fa, 0.36);
+      rimLight.position.set(-16, -10, -8);
+      scene.add(rimLight);
+
+      // ---------- 2. Geometri & palet material biru soft yang dipakai bersama ----------
+      const unitBoxGeo = new THREE.BoxGeometry(1, 1, 1);
+      const unitEdgesGeo = new THREE.EdgesGeometry(unitBoxGeo);
+
+      const solidMaterials = [
+        new THREE.MeshPhongMaterial({ color: 0xffffff, specular: 0xe6f1fd, shininess: 65, transparent: true, opacity: 0.78 }),
+        new THREE.MeshPhongMaterial({ color: 0xd9ebfc, specular: 0xffffff, shininess: 55, transparent: true, opacity: 0.70 }),
+        new THREE.MeshPhongMaterial({ color: 0xb7d6f8, specular: 0xf0f7ff, shininess: 50, transparent: true, opacity: 0.60 }),
+        new THREE.MeshPhongMaterial({ color: 0x8fc0f4, specular: 0xe0f2fe, shininess: 48, transparent: true, opacity: 0.45 }),
+        new THREE.MeshPhongMaterial({ color: 0xcbdaf8, specular: 0xffffff, shininess: 46, transparent: true, opacity: 0.50 })
+      ];
+
+      const edgeMaterials = [
+        new THREE.LineBasicMaterial({ color: 0x69a5e8, transparent: true, opacity: 0.34 }),
+        new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.58 })
+      ];
+
+      // ---------- 3. Gugus banyak box kecil 3D melayang berlapis ----------
+      const boxGroup = new THREE.Group();
+      scene.add(boxGroup);
+
+      const totalBoxes = isMobile ? 88 : 155;
+      const spreadX = isMobile ? 28 : 48;
+      const spreadY = isMobile ? 36 : 38;
+      const boxes = [];
+
+      for (let i = 0; i < totalBoxes; i++) {
+        const isOutline = Math.random() < 0.27;
+        let obj;
+
+        if (isOutline) {
+          const eMat = edgeMaterials[Math.floor(Math.random() * edgeMaterials.length)];
+          obj = new THREE.LineSegments(unitEdgesGeo, eMat);
+        } else {
+          const sMat = solidMaterials[Math.floor(Math.random() * solidMaterials.length)];
+          obj = new THREE.Mesh(unitBoxGeo, sMat);
+          // Tambahkan garis tepi putih sangat tipis di sebagian box solid agar tampak tajam & arsitektural
+          if (Math.random() < 0.42) {
+            const subtleEdge = new THREE.LineSegments(unitEdgesGeo, edgeMaterials[1]);
+            obj.add(subtleEdge);
+          }
+        }
+
+        // Sebaran posisi: area tengah dibuat sedikit lebih jauh & kecil agar tulisan tetap super lega
+        const x = (Math.random() - 0.5) * spreadX;
+        const y = (Math.random() - 0.5) * spreadY;
+        const inCenterLane = Math.abs(x) < (isMobile ? 6.5 : 10.5);
+        const z = inCenterLane
+          ? -5 - Math.random() * 14
+          : 5 - Math.random() * 21;
+
+        // Campuran ukuran box kecil (dominan mikro–kecil agar simpel & elegan)
+        const r = Math.random();
+        let baseScale;
+        if (r < 0.58) baseScale = 0.28 + Math.random() * 0.34;
+        else if (r < 0.90) baseScale = 0.62 + Math.random() * 0.42;
+        else baseScale = 1.05 + Math.random() * 0.38;
+
+        if (inCenterLane) baseScale *= 0.78;
+
+        // Sebagian kecil berbentuk balok/kotak sedikit memanjang agar variasi organik tetap manis
+        const sx = baseScale * (0.88 + Math.random() * 0.28);
+        const sy = baseScale * (0.88 + Math.random() * 0.28);
+        const sz = baseScale * (0.88 + Math.random() * 0.28);
+        obj.scale.set(sx, sy, sz);
+
+        obj.position.set(x, y, z);
+        obj.rotation.set(
+          Math.random() * Math.PI * 2,
+          Math.random() * Math.PI * 2,
+          Math.random() * Math.PI * 2
+        );
+
+        boxGroup.add(obj);
+
+        boxes.push({
+          obj,
+          baseX: x,
+          y,
+          baseZ: z,
+          driftY: 0.32 + Math.random() * 0.78,
+          swayAmp: 0.25 + Math.random() * 0.65,
+          swaySpd: 0.32 + Math.random() * 0.45,
+          phase: Math.random() * Math.PI * 2,
+          rxSpd: (Math.random() - 0.5) * 0.32,
+          rySpd: (Math.random() - 0.5) * 0.38,
+          rzSpd: (Math.random() - 0.5) * 0.2
+        });
+      }
+
+      // Interaksi halus mouse, touch, & scroll parallax
+      let targetMX = 0;
+      let targetMY = 0;
+      let curMX = 0;
+      let curMY = 0;
+      let scrollRatio = 0;
+
+      const updateScroll = () => {
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        scrollRatio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+      };
+      updateScroll();
+
+      window.addEventListener('mousemove', (e) => {
+        targetMX = (e.clientX / Math.max(1, window.innerWidth)) * 2 - 1;
+        targetMY = (e.clientY / Math.max(1, window.innerHeight)) * 2 - 1;
+      }, { passive: true });
+
+      window.addEventListener('touchmove', (e) => {
+        if (!e.touches || !e.touches.length) return;
+        targetMX = (e.touches[0].clientX / Math.max(1, window.innerWidth)) * 2 - 1;
+        targetMY = (e.touches[0].clientY / Math.max(1, window.innerHeight)) * 2 - 1;
+      }, { passive: true });
+
+      window.addEventListener('scroll', updateScroll, { passive: true });
+
+      window.addEventListener('resize', () => {
+        const w = Math.max(1, wrap.clientWidth || window.innerWidth);
+        const h = Math.max(1, wrap.clientHeight || window.innerHeight);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h, false);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        updateScroll();
+      });
+
+      let lastTime = performance.now();
+      let elapsed = 0;
+      let rafId = null;
+      const halfSpreadY = spreadY * 0.5 + 2;
+
+      function animate(now) {
+        rafId = requestAnimationFrame(animate);
+        const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) * 0.001));
+        lastTime = now;
+        elapsed += dt;
+
+        curMX += (targetMX - curMX) * 0.035;
+        curMY += (targetMY - curMY) * 0.035;
+
+        camera.position.x = curMX * 1.45;
+        camera.position.y = -curMY * 1.05;
+        camera.lookAt(0, 0, -4);
+
+        // Pergeseran lembut keseluruhan gugus box saat halaman di-scroll
+        boxGroup.position.y = (scrollRatio - 0.5) * 4.5;
+        boxGroup.rotation.y = Math.sin(elapsed * 0.06) * 0.04;
+
+        for (let i = 0; i < boxes.length; i++) {
+          const b = boxes[i];
+          b.y += b.driftY * dt;
+          if (b.y > halfSpreadY) b.y = -halfSpreadY;
+
+          b.obj.position.y = b.y;
+          b.obj.position.x = b.baseX + Math.sin(elapsed * b.swaySpd + b.phase) * b.swayAmp;
+          b.obj.position.z = b.baseZ + Math.cos(elapsed * b.swaySpd * 0.7 + b.phase) * 0.35;
+
+          b.obj.rotation.x += b.rxSpd * dt;
+          b.obj.rotation.y += b.rySpd * dt;
+          b.obj.rotation.z += b.rzSpd * dt;
+        }
+
+        renderer.render(scene, camera);
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden && rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        } else if (!document.hidden && rafId === null) {
+          lastTime = performance.now();
+          rafId = requestAnimationFrame(animate);
+        }
+      });
+
+      rafId = requestAnimationFrame(animate);
+    }
+
+    /**
+     * Inisialisasi tombol menu navigasi mobile (hamburger drawer).
+     */
+    function initMobileMenu() {
+      const btn = document.getElementById('mobile-menu-btn');
+      const menu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('icon-open');
+      const iconClose = document.getElementById('icon-close');
+      if (!btn || !menu) return;
+
+      const setMenuOpen = (isOpen) => {
+        menu.classList.toggle('hidden', !isOpen);
+        btn.setAttribute('aria-expanded', String(isOpen));
+        if (iconOpen) iconOpen.classList.toggle('hidden', isOpen);
+        if (iconClose) iconClose.classList.toggle('hidden', !isOpen);
+      };
+
+      btn.addEventListener('click', () => {
+        const isClosed = menu.classList.contains('hidden');
+        setMenuOpen(isClosed);
+      });
+
+      menu.querySelectorAll('.mobile-link').forEach((link) => {
+        link.addEventListener('click', () => setMenuOpen(false));
+      });
+    }
+
+    /**
+     * Inisialisasi komponen antarmuka secara aman.
+     */
+    function initUI() {
+      try {
+        const yearEl = document.getElementById('year');
+        if (yearEl) yearEl.textContent = new Date().getFullYear();
+      } catch (err) {
+        console.error('Year error:', err);
+      }
+
+      try {
+        initMobileMenu();
+      } catch (err) {
+        console.error('Menu error:', err);
+      }
+
+      try {
+        renderVideos();
+      } catch (err) {
+        console.error('Video error:', err);
+      }
+
+      try {
+        initFloating3DTilt();
+      } catch (err) {
+        console.error('Tilt 3D error:', err);
+      }
+
+      const modal = document.getElementById('video-modal');
+      if (modal) {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeVideoModal();
+        });
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeVideoModal();
+      });
+    }
+
+    // Bootstrapping aplikasi: render UI segera, lalu jalankan animasi 3D saat window load
+    if (document.readyState === 'complete') {
+      initUI();
+      try {
+        init3DBackground();
+      } catch (err) {
+        console.error('3D error:', err);
+      }
+    } else {
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initUI);
+      } else {
+        initUI();
+      }
+      window.addEventListener('load', () => {
+        try {
+          init3DBackground();
+        } catch (err) {
+          console.error('3D error:', err);
+        }
+      });
+    }
+  </script>
+</body>
+</html>
+```
